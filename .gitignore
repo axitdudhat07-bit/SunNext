@@ -1,0 +1,24 @@
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Build files
+dist/
+**/dist/
+
+# Log files
+*.log
+
+# Security files
+*.pem
+serviceAccount*.json
+
+# System files
+.DS_Store
+Thumbs.db
