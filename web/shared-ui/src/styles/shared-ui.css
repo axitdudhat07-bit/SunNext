@@ -1,0 +1,191 @@
+.sunnext-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 6%;
+  background: #ffffff;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.sunnext-logo {
+  font-size: 25px;
+  font-weight: 700;
+  color: #167a45;
+  text-decoration: none;
+}
+
+.sunnext-nav {
+  display: flex;
+  gap: 25px;
+}
+
+.sunnext-nav a {
+  text-decoration: none;
+  color: #333333;
+}
+
+.sunnext-header-cta {
+  background: #167a45;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.sunnext-footer {
+  padding: 30px 6%;
+  background: #17291f;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.sunnext-button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.sunnext-primary {
+  background: #167a45;
+  color: white;
+}
+
+.sunnext-outline {
+  background: white;
+  color: #167a45;
+  border: 1px solid #167a45;
+}
+
+.sunnext-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sunnext-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.sunnext-input-group input,
+.sunnext-input-group textarea {
+  padding: 12px;
+  border: 1px solid #cccccc;
+  border-radius: 7px;
+  font: inherit;
+}
+
+.sunnext-error {
+  color: #d32f2f;
+}
+
+.sunnext-table-wrapper {
+  overflow-x: auto;
+}
+
+.sunnext-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sunnext-table th,
+.sunnext-table td {
+  text-align: left;
+  padding: 14px;
+  border-bottom: 1px solid #dddddd;
+}
+
+.sunnext-table th {
+  background: #edf5ef;
+}
+
+.sunnext-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 55%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 20px;
+}
+
+.sunnext-dialog {
+  background: white;
+  color: #222222;
+  width: 100%;
+  max-width: 480px;
+  padding: 24px;
+  border-radius: 12px;
+}
+
+.sunnext-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.sunnext-dialog-header button {
+  border: none;
+  background: transparent;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+@media (max-width: 650px) {
+  .sunnext-header {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .sunnext-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .sunnext-footer {
+    flex-direction: column;
+  }
+}
+/* Dialog UI Fix */
+
+.sunnext-dialog {
+  background: #ffffff;
+  color: #17291f;
+  width: 100%;
+  max-width: 480px;
+  padding: 24px;
+  border-radius: 12px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.sunnext-dialog .sunnext-dialog-header h2 {
+  color: #17291f;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.sunnext-dialog .sunnext-dialog-header button {
+  color: #d81515;
+  background: #fcfafa;
+  border: none;
+  border-radius: 6px;
+  width: 36px;
+  height: 36px;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.sunnext-dialog .sunnext-dialog-header button:hover {
+  background: #d5eadb;
+}

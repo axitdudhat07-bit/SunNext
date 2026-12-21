@@ -1,0 +1,925 @@
+/* Main Layout */
+
+.sunnext-home {
+  background: #ffffff;
+  color: #183b2c;
+  min-height: 100vh;
+}
+
+/* Header */
+
+.sunnext-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #ffffff;
+  padding: 18px 7%;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Hero */
+
+.hero-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  padding: 90px 8%;
+  background: linear-gradient(
+    120deg,
+    #edf8ef,
+    #ffffff
+  );
+  min-height: 500px;
+}
+
+.hero-eyebrow {
+  color: #16824b;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+.hero-content h1 {
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.12;
+  margin: 22px 0;
+  color: #145c35;
+  letter-spacing: -1.5px;
+}
+
+.hero-content p {
+  color: #66766e;
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 530px;
+}
+
+.hero-button,
+.cta-button {
+  display: inline-block;
+  background: #16824b;
+  color: white;
+  text-decoration: none;
+  padding: 15px 25px;
+  border-radius: 8px;
+  margin-top: 22px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.hero-button:hover,
+.cta-button:hover {
+  background: #105c35;
+  transform: translateY(-2px);
+}
+
+/* Hero Illustration */
+
+.hero-visual {
+  min-height: 330px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.solar-illustration {
+  width: 100%;
+  max-width: 420px;
+  min-height: 310px;
+  background: linear-gradient(
+    145deg,
+    #d7f3db,
+    #f2faf3
+  );
+  border-radius: 28px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.sun-circle {
+  font-size: 65px;
+  color: #edac27;
+  margin-bottom: 22px;
+}
+
+.solar-house {
+  position: relative;
+  width: 220px;
+}
+
+.house-roof {
+  margin: auto;
+  width: 160px;
+  height: 45px;
+  background: #397d64;
+  transform: perspective(100px) rotateX(25deg);
+  border-radius: 5px;
+}
+
+.solar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  background: #194a70;
+  padding: 7px;
+  border-radius: 5px;
+}
+
+.solar-grid div {
+  height: 35px;
+  background: linear-gradient(
+    135deg,
+    #5ba9c9,
+    #1a5275
+  );
+  border: 1px solid #a3d5e8;
+}
+
+.solar-illustration p {
+  font-weight: 600;
+  margin-top: 22px;
+  color: #246145;
+}
+
+/* Feature Strip */
+
+.feature-strip {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 30px 7%;
+  background: #145c35;
+  color: white;
+}
+
+.feature-strip div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.feature-strip span {
+  font-size: 25px;
+}
+
+/* About and Solutions */
+
+.about-section,
+.solutions-section {
+  padding: 80px 8%;
+}
+
+.about-section {
+  background: #ffffff;
+}
+
+.solutions-section {
+  background: #f4f9f5;
+}
+
+.section-heading {
+  max-width: 720px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.section-label {
+  color: #16824b;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.section-heading h2 {
+  font-size: clamp(30px, 4vw, 42px);
+  color: #183b2c;
+  margin: 15px 0;
+}
+
+.section-heading p {
+  color: #6b7b72;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.section-image {
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 15px;
+  margin: 25px auto;
+}
+
+/* Services */
+
+.service-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(210px, 1fr));
+  gap: 22px;
+}
+
+.service-card {
+  background: white;
+  padding: 30px 25px;
+  border-radius: 14px;
+  border: 1px solid #e5eee7;
+  transition: 0.3s;
+}
+
+.service-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 30px rgba(20, 92, 53, 0.10);
+}
+
+.service-icon {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e8f5eb;
+  border-radius: 12px;
+  font-size: 27px;
+}
+
+.service-card h3 {
+  color: #205b3b;
+  margin-top: 22px;
+}
+
+.service-card p {
+  color: #718078;
+  line-height: 1.7;
+}
+
+/* Call to Action */
+
+.home-cta {
+  text-align: center;
+  background: #eaf6ed;
+  padding: 75px 20px;
+}
+
+.home-cta span {
+  color: #16824b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.home-cta h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  color: #145c35;
+  margin: 18px auto;
+}
+
+.home-cta p {
+  color: #65756b;
+  line-height: 1.7;
+}
+
+/* Footer */
+
+.sunnext-footer {
+  background: #102f20;
+  color: white;
+  padding: 40px 8%;
+}
+
+/* Loading and Error */
+
+.home-status {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+}
+
+.home-status h2 {
+  color: #145c35;
+}
+
+.home-status p {
+  color: #718078;
+}
+
+.loader {
+  width: 45px;
+  height: 45px;
+  border: 4px solid #dcece0;
+  border-top-color: #16824b;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  .hero-section {
+    grid-template-columns: 1fr;
+    padding: 55px 6%;
+    text-align: center;
+  }
+
+  .hero-content p {
+    margin: auto;
+  }
+
+  .hero-visual {
+    min-height: 280px;
+  }
+
+  .feature-strip {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .about-section,
+  .solutions-section {
+    padding: 55px 6%;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sunnext-header {
+    padding: 15px 5%;
+  }
+
+  .sunnext-nav {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 420px) {
+  .sunnext-header-cta {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .sunnext-nav a {
+    font-size: 13px;
+  }
+}
+/* =========================
+   ENQUIRY SECTION
+========================= */
+
+.enquiry-section {
+  background: #ffffff;
+  padding: 85px 7%;
+}
+
+.enquiry-container {
+  max-width: 850px;
+  margin: auto;
+  background: #f4f9f5;
+  padding: 45px;
+  border-radius: 18px;
+  border: 1px solid #e2eee5;
+}
+
+.enquiry-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.enquiry-heading span {
+  color: #16824b;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+.enquiry-heading h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  color: #145c35;
+  margin: 15px 0;
+}
+
+.enquiry-heading p {
+  color: #66766e;
+  line-height: 1.7;
+}
+
+.enquiry-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.enquiry-form .sunnext-input-group {
+  margin-bottom: 22px;
+}
+
+.enquiry-form .sunnext-input-group label {
+  color: #183b2c;
+  font-weight: 600;
+}
+
+.enquiry-form .sunnext-input-group input,
+.enquiry-form .sunnext-input-group textarea,
+.enquiry-form .sunnext-input-group select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #cbd9ce;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #183b2c;
+  font-size: 15px;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.enquiry-form .sunnext-input-group input:focus,
+.enquiry-form .sunnext-input-group textarea:focus,
+.enquiry-form .sunnext-input-group select:focus {
+  border-color: #16824b;
+  box-shadow: 0 0 0 3px rgba(22, 130, 75, 0.12);
+}
+
+.enquiry-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.enquiry-form .sunnext-button {
+  min-width: 180px;
+  background: #16824b;
+  color: white;
+}
+
+.form-message {
+  padding: 14px 18px;
+  margin: 18px 0;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.form-success {
+  background: #e2f5e7;
+  color: #146b36;
+  border: 1px solid #a9d9b4;
+}
+
+.form-error {
+  background: #fff0f0;
+  color: #b42318;
+  border: 1px solid #f2b8b5;
+}
+
+.form-note {
+  margin-top: 15px;
+  font-size: 13px;
+  color: #7a8980;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 650px) {
+  .enquiry-section {
+    padding: 55px 5%;
+  }
+
+  .enquiry-container {
+    padding: 25px 18px;
+  }
+
+  .enquiry-fields {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .enquiry-form .sunnext-button {
+    width: 100%;
+  }
+}
+/* Offer Popup */
+
+.offer-popup-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.offer-popup-content p {
+    color: #53645a;
+    line-height: 1.7;
+}
+
+.offer-popup-content img {
+    width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.offer-action {
+    display: inline-block;
+    background: #16824b;
+    color: white;
+    text-decoration: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Install App Banner */
+
+.install-app-banner {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: calc(100% - 40px);
+    max-width: 900px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    padding: 18px 22px;
+
+    background: #145c35;
+    color: white;
+
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+
+    z-index: 900;
+}
+
+.install-app-info strong {
+    font-size: 17px;
+}
+
+.install-app-info p {
+    font-size: 13px;
+    margin-top: 5px;
+    color: #e0eee5;
+}
+
+.install-app-info small {
+    display: block;
+    margin-top: 5px;
+    color: #d4e9db;
+}
+
+.install-app-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.install-app-actions a {
+    padding: 10px 15px;
+    background: white;
+    color: #145c35;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.install-app-actions button {
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .install-app-banner {
+        bottom: 10px;
+        width: calc(100% - 20px);
+        padding: 15px;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .install-app-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+}
+/* SERVICES PAGE */
+
+.sunnext-services-page {
+  background: #ffffff;
+  min-height: 100vh;
+  color: #183b2c;
+}
+
+/* Hero Banner */
+
+.services-hero {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 40px;
+  padding: 85px 8%;
+  background: linear-gradient(
+    120deg,
+    #e9f7ec,
+    #ffffff
+  );
+}
+
+.services-hero > div:first-child > span {
+  color: #16824b;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.services-hero h1 {
+  color: #145c35;
+  font-size: clamp(34px, 5vw, 55px);
+  line-height: 1.2;
+  margin: 20px 0;
+}
+
+.services-hero p {
+  color: #66766e;
+  line-height: 1.8;
+  font-size: 17px;
+  max-width: 550px;
+}
+
+.services-hero-button {
+  display: inline-block;
+  margin-top: 22px;
+  background: #16824b;
+  color: white;
+  text-decoration: none;
+  padding: 14px 23px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.services-hero-art {
+  min-height: 280px;
+  background: linear-gradient(
+    145deg,
+    #d9f3df,
+    #f0faf2
+  );
+  border-radius: 22px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.services-hero-art span {
+  font-size: 75px;
+}
+
+.services-hero-art h2 {
+  color: #145c35;
+  margin-top: 15px;
+}
+
+.services-hero-art p {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+/* Services Content */
+
+.services-content {
+  padding: 80px 8%;
+  background: #f4f9f5;
+}
+
+.services-heading {
+  max-width: 700px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.services-heading > span {
+  color: #16824b;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.services-heading h2 {
+  color: #145c35;
+  font-size: clamp(29px, 4vw, 42px);
+  margin: 15px 0;
+}
+
+.services-heading p {
+  color: #66766e;
+  line-height: 1.7;
+}
+
+/* Services Cards */
+
+.services-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.services-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  padding: 26px;
+  border: 1px solid #e3ece5;
+  border-radius: 14px;
+  transition: 0.3s;
+}
+
+.services-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(20, 92, 53, 0.1);
+}
+
+.services-card-icon {
+  width: 58px;
+  height: 58px;
+  background: #e8f5eb;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.services-card-image {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.services-card h3 {
+  color: #205b3b;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.services-card p {
+  color: #718078;
+  line-height: 1.7;
+}
+
+.services-card ul {
+  padding: 0;
+  margin: 18px 0;
+  list-style: none;
+}
+
+.services-card li {
+  color: #536b5b;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.service-enquire-link {
+  display: inline-block;
+  color: #16824b;
+  font-weight: 700;
+  text-decoration: none;
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+/* Services Enquiry */
+
+.services-enquiry-section {
+  background: #ffffff;
+  padding: 80px 6%;
+}
+
+.services-enquiry-container {
+  max-width: 850px;
+  margin: auto;
+  padding: 40px;
+  border: 1px solid #e3ece5;
+  border-radius: 16px;
+  background: #f4f9f5;
+}
+
+/* Form styling */
+
+.services-enquiry-container .enquiry-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.services-enquiry-container .sunnext-input-group {
+  margin-bottom: 22px;
+}
+
+.services-enquiry-container label {
+  color: #183b2c;
+  font-weight: 600;
+}
+
+.services-enquiry-container input,
+.services-enquiry-container textarea,
+.services-enquiry-container select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #cbd9ce;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #183b2c;
+}
+
+.services-enquiry-container input:focus,
+.services-enquiry-container textarea:focus,
+.services-enquiry-container select:focus {
+  outline: 2px solid #16824b;
+  outline-offset: 1px;
+}
+
+.services-enquiry-container textarea {
+  min-height: 120px;
+}
+
+.services-enquiry-container .sunnext-button {
+  background: #16824b;
+  color: white;
+}
+
+.services-enquiry-container .form-note {
+  color: #718078;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+  .services-hero {
+    grid-template-columns: 1fr;
+    padding: 55px 6%;
+    text-align: center;
+  }
+
+  .services-hero p {
+    margin: auto;
+  }
+
+  .services-content {
+    padding: 55px 6%;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .services-enquiry-container {
+    padding: 25px 18px;
+  }
+
+  .services-enquiry-container .enquiry-fields {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .services-enquiry-container .sunnext-button {
+    width: 100%;
+  }
+}
