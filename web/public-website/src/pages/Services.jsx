@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-
+import { Link } from "react-router-dom";
 import {
   Header,
   Footer,
   Button,
   Input,
   apiGet,
-  apiPost
+  apiPost,
 } from "@sunnext/shared-ui";
 
 const INITIAL_FORM = {
@@ -14,7 +14,7 @@ const INITIAL_FORM = {
   email: "",
   phone: "",
   service: "",
-  message: ""
+  message: "",
 };
 
 const iconMap = {
@@ -22,7 +22,7 @@ const iconMap = {
   "battery-charging": "🔋",
   "air-vent": "❄️",
   waves: "〰️",
-  lightbulb: "💡"
+  lightbulb: "💡",
 };
 
 export default function Services() {
@@ -31,14 +31,14 @@ export default function Services() {
   const [error, setError] = useState("");
 
   const [formData, setFormData] = useState({
-    ...INITIAL_FORM
+    ...INITIAL_FORM,
   });
 
   const [submitting, setSubmitting] = useState(false);
 
   const [submitStatus, setSubmitStatus] = useState({
     type: "",
-    message: ""
+    message: "",
   });
 
   // Fetch Services from MongoDB API
@@ -47,25 +47,17 @@ export default function Services() {
       setLoading(true);
       setError("");
 
-      const response = await apiGet(
-        "/api/public/pages?page=services"
-      );
+      const response = await apiGet("/api/public/pages?page=services");
 
       if (!response.success) {
-        throw new Error(
-          response.message || "Unable to load services."
-        );
+        throw new Error(response.message || "Unable to load services.");
       }
 
       setServices(response.data.services || []);
-
     } catch (err) {
       console.error("Services API Error:", err);
 
-      setError(
-        err.message || "Something went wrong."
-      );
-
+      setError(err.message || "Something went wrong.");
     } finally {
       setLoading(false);
     }
@@ -81,12 +73,12 @@ export default function Services() {
 
     setFormData((previous) => ({
       ...previous,
-      [name]: value
+      [name]: value,
     }));
 
     setSubmitStatus({
       type: "",
-      message: ""
+      message: "",
     });
   };
 
@@ -98,39 +90,32 @@ export default function Services() {
 
     setSubmitStatus({
       type: "",
-      message: ""
+      message: "",
     });
 
     try {
-      const response = await apiPost(
-        "/api/public/enquiries",
-        {
-          ...formData,
-          sourcePage: "services"
-        }
-      );
+      const response = await apiPost("/api/public/enquiries", {
+        ...formData,
+        sourcePage: "services",
+      });
 
       if (!response.success) {
-        throw new Error(
-          response.message || "Unable to submit enquiry."
-        );
+        throw new Error(response.message || "Unable to submit enquiry.");
       }
 
       setSubmitStatus({
         type: "success",
-        message: response.message
+        message: response.message,
       });
 
       setFormData({
-        ...INITIAL_FORM
+        ...INITIAL_FORM,
       });
-
     } catch (err) {
       setSubmitStatus({
         type: "error",
-        message: err.message
+        message: err.message,
       });
-
     } finally {
       setSubmitting(false);
     }
@@ -153,49 +138,39 @@ export default function Services() {
         <h2>Unable to Load Services</h2>
         <p>{error}</p>
 
-        <Button onClick={loadServices}>
-          Try Again
-        </Button>
+        <Button onClick={loadServices}>Try Again</Button>
       </div>
     );
   }
 
   return (
     <div className="sunnext-services-page">
-
       {/* Header */}
       <Header
         brandName="SunNext"
         navItems={[
           { label: "Home", href: "/" },
           { label: "Services", href: "/services" },
-          { label: "About", href: "/#about" }
+          { label: "About", href: "/#about" },
         ]}
         ctaLabel="Get a Quote"
         ctaHref="#services-enquiry"
       />
 
       <main>
-
         {/* Services Hero Banner */}
         <section className="services-hero">
-
           <div>
             <span>POWERING A BETTER FUTURE</span>
 
-            <h1>
-              Our Energy & Smart Living Solutions
-            </h1>
+            <h1>Our Energy & Smart Living Solutions</h1>
 
             <p>
-              Discover innovative energy solutions
-              designed for modern homes and businesses.
+              Discover innovative energy solutions designed for modern homes and
+              businesses.
             </p>
 
-            <a
-              href="#all-services"
-              className="services-hero-button"
-            >
+            <a href="#all-services" className="services-hero-button">
               Explore Our Services →
             </a>
           </div>
@@ -205,37 +180,21 @@ export default function Services() {
             <h2>Clean Energy</h2>
             <p>Smarter Living</p>
           </div>
-
         </section>
 
         {/* Services Content */}
-        <section
-          className="services-content"
-          id="all-services"
-        >
-
+        <section className="services-content" id="all-services">
           <div className="services-heading">
-
             <span>WHAT WE OFFER</span>
 
             <h2>Explore Our Services</h2>
 
-            <p>
-              Find the right energy solution
-              for your requirements.
-            </p>
-
+            <p>Find the right energy solution for your requirements.</p>
           </div>
 
           <div className="services-grid">
-
             {services.map((service) => (
-
-              <article
-                className="services-card"
-                key={service._id}
-              >
-
+              <article className="services-card" key={service._id}>
                 {service.image ? (
                   <img
                     src={service.image}
@@ -253,66 +212,54 @@ export default function Services() {
                 <p>{service.description}</p>
 
                 {service.features?.length > 0 && (
-
                   <ul>
                     {service.features.map((feature, index) => (
-                      <li key={index}>
-                        ✓ {feature}
-                      </li>
+                      <li key={index}>✓ {feature}</li>
                     ))}
                   </ul>
-
                 )}
 
-                <a
-                  href="#services-enquiry"
-                  className="service-enquire-link"
-                  onClick={() => {
-                    setFormData((previous) => ({
-                      ...previous,
-                      service: service.name
-                    }));
-                  }}
-                >
-                  Enquire Now →
-                </a>
+                <div className="service-card-actions">
+                  {/* View Service Details */}
+                  <Link
+                    to={`/services/${service.slug}`}
+                    className="service-details-link"
+                  >
+                    View Details →
+                  </Link>
 
+                  {/* Enquire About Service */}
+                  <a
+                    href="#services-enquiry"
+                    className="service-enquire-link"
+                    onClick={() => {
+                      setFormData((previous) => ({
+                        ...previous,
+                        service: service.name,
+                      }));
+                    }}
+                  >
+                    Enquire Now →
+                  </a>
+                </div>
               </article>
-
             ))}
-
           </div>
-
         </section>
 
         {/* Services Enquiry Form */}
-        <section
-          className="services-enquiry-section"
-          id="services-enquiry"
-        >
-
+        <section className="services-enquiry-section" id="services-enquiry">
           <div className="services-enquiry-container">
-
             <div className="services-heading">
-
               <span>GET IN TOUCH</span>
 
               <h2>Request a Service Consultation</h2>
 
-              <p>
-                Select your preferred service
-                and send us your enquiry.
-              </p>
-
+              <p>Select your preferred service and send us your enquiry.</p>
             </div>
 
-            <form
-              className="enquiry-form"
-              onSubmit={handleSubmit}
-            >
-
+            <form className="enquiry-form" onSubmit={handleSubmit}>
               <div className="enquiry-fields">
-
                 <Input
                   label="Full Name"
                   name="fullName"
@@ -352,10 +299,7 @@ export default function Services() {
                 />
 
                 <div className="sunnext-input-group">
-
-                  <label htmlFor="service">
-                    Select Service *
-                  </label>
+                  <label htmlFor="service">Select Service *</label>
 
                   <select
                     id="service"
@@ -364,23 +308,15 @@ export default function Services() {
                     onChange={handleChange}
                     required
                   >
-                    <option value="">
-                      Choose a service
-                    </option>
+                    <option value="">Choose a service</option>
 
                     {services.map((service) => (
-                      <option
-                        key={service._id}
-                        value={service.name}
-                      >
+                      <option key={service._id} value={service.name}>
                         {service.name}
                       </option>
                     ))}
-
                   </select>
-
                 </div>
-
               </div>
 
               <Input
@@ -404,37 +340,23 @@ export default function Services() {
               )}
 
               {submitStatus.type === "error" && (
-                <div
-                  className="form-message form-error"
-                  role="alert"
-                >
+                <div className="form-message form-error" role="alert">
                   {submitStatus.message}
                 </div>
               )}
 
-              <Button
-                type="submit"
-                loading={submitting}
-                disabled={submitting}
-              >
+              <Button type="submit" loading={submitting} disabled={submitting}>
                 Submit Enquiry
               </Button>
 
-              <p className="form-note">
-                Fields marked with * are required.
-              </p>
-
+              <p className="form-note">Fields marked with * are required.</p>
             </form>
-
           </div>
-
         </section>
-
       </main>
 
       {/* Footer */}
       <Footer />
-
     </div>
   );
 }
