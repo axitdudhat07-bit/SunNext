@@ -22,7 +22,3 @@ serviceAccount*.json
 # System files
 .DS_Store
 Thumbs.db
-
-# Local Postman workspace configuration
-.postman/
-postman/
